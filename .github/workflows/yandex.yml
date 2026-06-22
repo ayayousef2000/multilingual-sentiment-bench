@@ -60,7 +60,7 @@ jobs:
 
     steps:
       - name: Checkout deploy branch
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Compute short SHA
         id: slug
