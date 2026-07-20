@@ -36,7 +36,7 @@ jobs:
       has-vite: ${{ steps.check.outputs.has-vite }}
       has-vitest: ${{ steps.check.outputs.has-vitest }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Check for project files
         id: check
         run: |
@@ -79,9 +79,9 @@ jobs:
       needs.detect.outputs.has-vite == 'true' &&
       (github.event.pull_request.draft == false || github.event_name != 'pull_request')
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: "pnpm"
@@ -96,9 +96,9 @@ jobs:
       needs.detect.outputs.has-vite == 'true' &&
       (github.event.pull_request.draft == false || github.event_name != 'pull_request')
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: "pnpm"
@@ -128,9 +128,9 @@ jobs:
       needs.typecheck.result == 'success' &&
       needs.lint.result == 'success'
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: "pnpm"
@@ -146,7 +146,7 @@ jobs:
             echo "   pnpm add -D vitest @vitest/coverage-v8"
           fi
       - name: Upload coverage
-        uses: codecov/codecov-action@v6
+        uses: codecov/codecov-action@v7
         if: needs.detect.outputs.has-vitest == 'true'
         with:
           files: ./coverage/lcov.info
@@ -158,9 +158,9 @@ jobs:
     needs: test
     if: needs.test.result == 'success'
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: "pnpm"
@@ -182,7 +182,7 @@ jobs:
       needs.detect.outputs.has-vite == 'true' &&
       needs.build.result == 'success'
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Trivy Dockerfile scan
         uses: aquasecurity/trivy-action@v0.36.0
         with:
@@ -197,9 +197,9 @@ jobs:
     needs: detect
     if: needs.detect.outputs.has-lockfile == 'true'
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: "pnpm"
