@@ -60,7 +60,7 @@ jobs:
 
     steps:
       - name: Checkout deploy branch
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Compute short SHA
         id: slug
@@ -120,7 +120,7 @@ jobs:
     steps:
       - name: Deploy container revision
         id: deploy
-        uses: yc-actions/yc-sls-container-deploy@v4
+        uses: yc-actions/yc-sls-container-deploy@v5
         with:
           yc-sa-json-credentials: ${{ secrets.YC_SA_JSON_CREDENTIALS }}
           container-name: ${{ env.CONTAINER_NAME }}
